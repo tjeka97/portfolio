@@ -1,0 +1,13 @@
+# 설치 파일 — npm install 로 다시 받을 수 있음
+node_modules/
+
+# 빌드 결과물 — GitHub Actions 가 자동으로 만듦
+dist/
+*.tsbuildinfo
+
+# 기타
+.DS_Store
+Thumbs.db
+*.log
+.env
+.env.*

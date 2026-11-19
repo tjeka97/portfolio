@@ -1,0 +1,75 @@
+@import "tailwindcss";
+
+/* ───────── DESIGN TOKENS : BLACK × WHITE × PURPLE ───────── */
+@theme {
+  --color-ink: #111111;
+  --color-paper: #ffffff;
+  --color-purple: #853cff;
+  --color-lavender: #b99aff;
+  --color-lilac: #ede8f5;
+  --color-gray: #777777;
+  --color-graphite: #222222;
+
+  --font-display: "Archivo", "Pretendard Variable", Pretendard, sans-serif;
+  --font-grotesk: "Space Grotesk", "Pretendard Variable", Pretendard, sans-serif;
+  --font-sans: "Pretendard Variable", Pretendard, "Space Grotesk", system-ui, sans-serif;
+
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+:root {
+  --gutter: clamp(16px, 3.4vw, 56px);
+  color-scheme: light;
+}
+
+html { -webkit-text-size-adjust: 100%; }
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+
+body {
+  margin: 0;
+  background: var(--color-ink);
+  color: var(--color-paper);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+::selection { background: var(--color-purple); color: #fff; }
+
+/* 공통 레이아웃 — 넓은 화면에서도 콘텐츠 폭 최대 1200px, 가운데 정렬 */
+.wrap { width: 100%; max-width: calc(1200px + var(--gutter) * 2); margin-inline: auto; padding-inline: var(--gutter); }
+
+/* 글씨 크기 3단계 + 본문 */
+.fs-display { font-size: clamp(44px, 7vw, 96px); }  /* 대표 제목: 히어로·상세 타이틀 */
+.fs-title   { font-size: clamp(32px, 4vw, 56px); }  /* 섹션 제목 */
+.fs-sub     { font-size: clamp(22px, 2vw, 30px); }  /* 카드·항목 제목 */
+.fs-body    { font-size: clamp(16px, 1.1vw, 17px); } /* 본문 */
+.display { font-family: var(--font-display); font-weight: 900; letter-spacing: -0.045em; line-height: 0.86; }
+.mono { font-family: var(--font-grotesk); letter-spacing: 0.02em; }
+.label { font-family: var(--font-grotesk); font-size: 13px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; }
+
+/* 텍스트 라인 리빌 */
+.line-mask { display: block; overflow: hidden; padding-bottom: 0.06em; margin-bottom: -0.06em; }
+.line-mask > span { display: inline-block; will-change: transform; }
+
+/* 외곽선 타이포 */
+.stroke-text { color: transparent; -webkit-text-stroke: 1.5px currentColor; }
+
+/* 크롬 오브젝트 부유 */
+@keyframes float { 0%,100% { transform: translate3d(0,0,0) rotate(0deg); } 50% { transform: translate3d(0,-18px,0) rotate(4deg); } }
+@keyframes spin-slow { to { transform: rotate(360deg); } }
+@keyframes marquee { to { transform: translateX(-50%); } }
+.float-a { animation: float 7s ease-in-out infinite; }
+.float-b { animation: float 9s ease-in-out -3s infinite; }
+.float-c { animation: float 6s ease-in-out -1.5s infinite; }
+.spin-slow { animation: spin-slow 40s linear infinite; }
+.marquee { animation: marquee 32s linear infinite; }
+
+
+/* 포커스 가시성 */
+:focus-visible { outline: 2px solid var(--color-purple); outline-offset: 3px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition-duration: 0.01ms !important; }
+}

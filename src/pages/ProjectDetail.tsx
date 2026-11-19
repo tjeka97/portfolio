@@ -1,0 +1,157 @@
+import { useRef } from 'react'
+import { Link, useParams } from 'react-router-dom'
+import { ArrowLeft, ArrowRight } from 'lucide-react'
+import { gsap, useGSAP, prefersReducedMotion } from '../lib/motion'
+import { categoryLabel, getProject, projects } from '../data/projects'
+import Media from '../components/Media'
+import SplitLines from '../components/SplitLines'
+import Footer from '../components/Footer'
+import NotFound from './NotFound'
+import { asset } from '../lib/asset'
+
+export default function ProjectDetail() {
+  const { id = '' } = useParams()
+  const project = getProject(id)
+  const root = useRef<HTMLElement>(null)
+
+  useGSAP(
+    () => {
+      if (!project) return
+      document.title = `${project.title} — Creative Portfolio`
+      if (prefersReducedMotion()) return
+      const q = gsap.utils.selector(root)
+      gsap.from(q('.pd-title .line-mask > span'), { yPercent: 115, duration: 1.3, ease: 'expo.out', stagger: 0.08, delay: 0.1 })
+      gsap.from(q('.pd-hero-media'), { clipPath: 'inset(30% 10% 0 10%)', duration: 1.6, ease: 'expo.out', delay: 0.2 })
+      q('.pd-reveal').forEach((el) => gsap.from(el, { y: 50, opacity: 0, duration: 1.1, ease: 'expo.out', scrollTrigger: { trigger: el, start: 'top 88%' } }))
+    },
+    { scope: root, dependencies: [id], revertOnUpdate: true },
+  )
+
+  if (!project) return <NotFound />
+
+  const idx = projects.indexOf(project)
+  const next = projects[(idx + 1) % projects.length]
+  const d = project.detailContent
+  const isMotion = project.category === 'motion'
+
+  return (
+    <main ref={root}>
+      {/* 1. PROJECT HERO */}
+      <section data-theme="dark" className="bg-ink pb-[clamp(48px,6vw,96px)] pt-[clamp(120px,14vw,200px)] text-white">
+        <div className="wrap">
+          <Link to="/" state={{ section: 'works' }} className="mono inline-flex items-center gap-2 text-[15px] text-white/60 hover:text-white">
+            <ArrowLeft className="h-4 w-4" aria-hidden /> All works
+          </Link>
+          <p className="label mt-10 text-lavender">
+            {categoryLabel(project.category)} — {project.year}
+            {project.sample && <span className="ml-3 bg-purple px-2 py-0.5 text-white">Sample</span>}
+          </p>
+          <h1 className="pd-title display mt-4 fs-display">
+            <SplitLines lines={project.title.split(' ').reduce<string[]>((acc, w, i) => (i % 2 ? (acc[acc.length - 1] += ' ' + w, acc) : [...acc, w]), [])} />
+          </h1>
+        </div>
+        <div className="wrap mt-[clamp(40px,5vw,80px)]">
+          <div className="pd-hero-media aspect-[16/9] overflow-hidden bg-graphite">
+            {isMotion && project.video ? (
+              <video src={asset(project.video)} poster={asset(project.thumbnail) || undefined}controls playsInline preload="metadata" className="h-full w-full object-cover" />
+            ) : (
+              <Media src={project.thumbnail} alt={project.title} seed={project.id} tone="dark" caption={isMotion ? 'Main video slot — add video' : 'Hero image — replace'} />
+            )}
+          </div>
+        </div>
+      </section>
+
+      {/* 2. OVERVIEW + 3. INFORMATION */}
+      <section data-theme="light" className="bg-paper py-[clamp(80px,10vw,160px)] text-ink">
+        <div className="wrap grid grid-cols-12 gap-y-12 md:gap-x-8">
+          <div className="pd-reveal col-span-12 md:col-span-7">
+            <p className="label text-purple">Overview</p>
+            <p className="mt-5 fs-sub font-semibold leading-[1.45] tracking-[-0.02em]">{project.description}</p>
+            <p className="mt-6 text-[17px] leading-[1.8] text-graphite">{d.overview}</p>
+          </div>
+          <dl className="pd-reveal col-span-12 grid grid-cols-2 gap-y-8 border-t border-ink pt-6 md:col-span-4 md:col-start-9 md:grid-cols-1">
+            {[
+              ['Category', categoryLabel(project.category)],
+              ['Year', project.year],
+              ['Role', project.role],
+              ['Tools', project.tools.join(', ')],
+            ].map(([k, v]) => (
+              <div key={k}>
+                <dt className="label text-gray">{k}</dt>
+                <dd className="mono mt-1 text-[18px] font-medium">{v}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </section>
+
+      {/* 4. DESIGN PROCESS */}
+      <section data-theme="dark" className="bg-ink py-[clamp(80px,10vw,160px)] text-white">
+        <div className="wrap">
+          <h2 className="pd-reveal display fs-title">PROCESS<span className="text-purple">.</span></h2>
+          <ol className="mt-12 grid grid-cols-1 border-t border-white/15 sm:grid-cols-2 lg:grid-cols-4">
+            {d.process.map((s, i) => (
+              <li key={s.step} className="pd-reveal border-b border-white/15 py-8 sm:pr-8 lg:border-b-0 lg:border-r lg:px-6 lg:first:pl-0 lg:last:border-r-0">
+                <span className="mono text-[15px] text-purple">0{i + 1}</span>
+                <p className="display mt-6 fs-sub">{s.step}</p>
+                <p className="mt-3 text-[16px] leading-relaxed text-white/60">{s.body}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      {/* 카테고리별 전용 구성 (UI Screens / Storyboard / Identity System / Variations …) */}
+      <section data-theme="light" className="bg-paper py-[clamp(80px,10vw,160px)] text-ink">
+        <div className="wrap flex flex-col gap-[clamp(72px,9vw,140px)]">
+          {d.blocks.map((b, i) => (
+            <article key={b.title} className="pd-reveal grid grid-cols-12 gap-y-6 md:gap-x-8">
+              <header className={`col-span-12 md:col-span-4 ${i % 2 ? 'md:order-2 md:col-start-9' : ''}`}>
+                <p className="mono text-[15px] text-purple">{String(i + 1).padStart(2, '0')} / {String(d.blocks.length).padStart(2, '0')}</p>
+                <h3 className="display mt-3 fs-sub">{b.title}</h3>
+                <p className="mt-4 text-[16px] leading-relaxed text-gray">{b.body}</p>
+              </header>
+              <div className={`col-span-12 grid gap-4 md:col-span-8 ${i % 2 ? 'md:order-1' : ''} ${i === 2 ? 'grid-cols-2' : 'grid-cols-1'}`}>
+                {(b.images?.length ? b.images : i === 2 ? ['', ''] : ['']).map((src, j) => (
+                  <div key={j} className={`overflow-hidden bg-lilac ${i === 2 ? 'aspect-[4/5]' : 'aspect-[16/10]'}`}>
+                    <Media src={src} alt={`${b.title} ${j + 1}`} seed={`${project.id}-${i}-${j}`} tone={j % 2 ? 'dark' : 'light'} caption="Image slot" />
+                  </div>
+                ))}
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      {/* 5. FINAL OUTPUT + 6. GALLERY */}
+      <section data-theme="dark" className="bg-ink py-[clamp(80px,10vw,160px)] text-white">
+        <div className="wrap">
+          <div className="pd-reveal flex flex-wrap items-end justify-between gap-6">
+            <h2 className="display fs-title">FINAL<br />OUTPUT<span className="text-purple">.</span></h2>
+            <p className="max-w-[420px] text-[17px] leading-relaxed text-white/70">{d.output}</p>
+          </div>
+          <div className="mt-12 grid grid-cols-1 gap-4 md:grid-cols-6">
+            {(project.images.length ? project.images : ['', '', '']).map((src, i) => (
+              <div key={i} className={`pd-reveal overflow-hidden bg-graphite ${i % 3 === 0 ? 'aspect-[16/9] md:col-span-6' : 'aspect-[4/3] md:col-span-3'}`}>
+                <Media src={src} alt={`${project.title} gallery ${i + 1}`} seed={`${project.id}-g${i}`} tone="dark" caption="Gallery slot" />
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 7. NEXT PROJECT */}
+      <section data-theme="purple" className="bg-purple text-white">
+        <Link to={`/work/${next.id}`} data-cursor="NEXT" className="wrap group block py-[clamp(80px,10vw,160px)]">
+          <p className="label text-white/80">Next project</p>
+          <p className="display mt-4 flex items-center gap-[0.2em] fs-title">
+            <span className="transition-transform duration-700 ease-expo group-hover:translate-x-[2vw]">{next.title}</span>
+            <ArrowRight className="h-[0.6em] w-[0.6em] shrink-0 transition-transform duration-700 ease-expo group-hover:translate-x-[3vw]" strokeWidth={1.5} aria-hidden />
+          </p>
+          <p className="mono mt-4 text-[15px] text-white/80">{categoryLabel(next.category)} — {next.year}</p>
+        </Link>
+        <Footer tone="purple" />
+      </section>
+    </main>
+  )
+}

@@ -1,0 +1,1 @@
+﻿이 폴더에 01.jpg, 02.jpg ... 를 넣고 src/data/showcase.ts 의 image 값에 '/showcase/01.jpg' 처럼 적으세요.
