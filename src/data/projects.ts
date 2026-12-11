@@ -9,11 +9,10 @@
  */
 
 export const CATEGORIES = [
-  { id: 'motion', label: 'Motion Graphics & Video' },
-  { id: 'uiux', label: 'UI / UX Design' },
-  { id: 'web', label: 'Web Design' },
-  { id: 'character', label: 'Character Design' },
-  { id: 'branding', label: 'Branding & Advertising' },
+  { id: 'motion', label: 'Motion Graphics' },
+  { id: 'uiux', label: 'UI / UX' },
+  { id: 'print', label: 'Print' },
+  { id: 'branding', label: 'Branding' },
 ] as const
 
 export type CategoryId = (typeof CATEGORIES)[number]['id']
@@ -38,6 +37,8 @@ export interface Project {
   video?: string
   /** 미리보기용 짧은 영상 (모션 섹션) */
   previewVideo?: string
+  /** 결과물 바로가기 링크 (상세 페이지 FINAL OUTPUT 에 버튼으로 표시) */
+  link?: string
   sample?: boolean
   detailContent: {
     overview: string
@@ -51,10 +52,9 @@ export interface Project {
 /** 카테고리별 상세 페이지 구성 (블록 제목) */
 export const detailTemplates: Record<CategoryId, string[]> = {
   uiux: ['UI Screens', 'Design System', 'User Flow', 'Key Features'],
-  web: ['UI Screens', 'Design System', 'User Flow', 'Key Features'],
   motion: ['Main Video', 'Storyboard', 'Motion Process', 'Final Output'],
+  print: ['Print Concept', 'Layout & Grid', 'Production Spec', 'Printed Output'],
   branding: ['Brand Concept', 'Identity System', 'Graphic Assets', 'Applications'],
-  character: ['Character Concept', 'Character Design', 'Variations', 'Animation'],
 }
 
 const placeholderText = '이 영역에 실제 프로젝트 설명을 입력하세요. 문제 정의, 접근 방식, 결과물을 2~3문장으로 정리하면 좋습니다.'
@@ -80,14 +80,107 @@ const sample = (p: Omit<Project, 'detailContent' | 'sample' | 'thumbnail' | 'ima
 })
 
 export const projects: Project[] = [
-  sample({ id: 'motion-01', title: 'Sample Motion Title', category: 'motion', year: '2026', description: '모션 그래픽 프로젝트 자리입니다. 실제 작업으로 교체하세요.', role: 'Motion Design', tools: ['After Effects', 'Cinema 4D'] }),
-  sample({ id: 'uiux-01', title: 'Sample App Interface', category: 'uiux', year: '2026', description: 'UI/UX 프로젝트 자리입니다. 실제 작업으로 교체하세요.', role: 'UI / UX Design', tools: ['Figma', 'Protopie'] }),
-  sample({ id: 'web-01', title: 'Sample Web Experience', category: 'web', year: '2025', description: '웹 디자인 프로젝트 자리입니다. 실제 작업으로 교체하세요.', role: 'Web Design', tools: ['Figma', 'Webflow'] }),
-  sample({ id: 'character-01', title: 'Sample Character Series', category: 'character', year: '2025', description: '캐릭터 디자인 프로젝트 자리입니다. 실제 작업으로 교체하세요.', role: 'Character Design', tools: ['Illustrator', 'Blender'] }),
-  sample({ id: 'branding-01', title: 'Sample Brand Identity', category: 'branding', year: '2025', description: '브랜딩 프로젝트 자리입니다. 실제 작업으로 교체하세요.', role: 'Branding', tools: ['Illustrator', 'Photoshop'] }),
+  {
+    id: 'gsitm-sap',
+    title: 'GS ITM SAP 파트너 홍보영상',
+    category: 'motion',
+    year: '2024',
+    thumbnail: '/projects/gsitm-sap/thumb.webp',
+    video: '/projects/gsitm-sap/main.mp4',
+    previewVideo: '/projects/gsitm-sap/main.mp4',
+    // 영상 핵심 장면 캡처: 00:26 핵심 모듈 / 00:14 패키지 소개 / 00:41 비용 절감
+    images: ['/projects/gsitm-sap/scene-01.jpg', '/projects/gsitm-sap/scene-02.jpg', '/projects/gsitm-sap/scene-03.jpg'],
+    // ⚠ description·overview·output 은 임시 문구입니다 — 확정 문구로 교체하세요.
+    description: 'SAP S/4HANA Cloud 기반 ERP 패키지 ‘SmartFlow ERP’를 1분 안에 소개하는 GS ITM 홍보영상입니다.',
+    role: '영상 구성, 모션 그래픽, 편집',
+    tools: ['After Effects', 'Premiere Pro', 'Illustrator'],
+    detailContent: {
+      overview:
+        '중견·강소 기업을 위한 SAP S/4HANA Cloud 패키지의 핵심 메시지를 짧고 명확하게 전달하는 것이 목표였습니다. 복잡한 ERP 기능을 아이콘과 인포그래픽 모션으로 풀어내고, 실사 소스와 그래픽을 교차 편집해 신뢰감 있는 기업 톤을 유지했습니다.',
+      process: [],
+      blocks: [],
+      output:
+        '1분 분량의 브랜드 홍보영상으로 완성해, SmartFlow ERP의 핵심 모듈과 도입 효과(구축형 대비 최대 85% 비용 절감)를 한 흐름으로 보여주었습니다.',
+    },
+  },
+  {
+    id: 'dabid-web',
+    title: '다입찰 홈페이지',
+    category: 'uiux',
+    year: '2026',
+    thumbnail: '/projects/dabid-web/thumb.webp',
+    // 원본 화면을 16:9 로 크롭: 서비스 네 영역 / 서비스 소개 / 요금 안내
+    images: ['/projects/dabid-web/scene-01.webp', '/projects/dabid-web/scene-02.webp', '/projects/dabid-web/scene-03.webp'],
+    link: 'https://kpgroup-dabidai.vercel.app',
+    // ⚠ description·overview 는 임시 문구입니다 — 확정 문구로 교체하세요.
+    description: '사업자번호 하나로 맞춤 공공 입찰 알림을 받는 서비스 ‘다입찰’의 홈페이지를 디자인하고 퍼블리싱했습니다.',
+    role: '웹사이트 UI 디자인, 퍼블리싱',
+    tools: ['Claude', 'Figma', 'Illustrator'],
+    detailContent: {
+      overview:
+        '복잡한 공공 입찰 정보를 누구나 쉽게 이해할 수 있도록, 서비스를 네 영역(시작하기·알림 받기·회사·PMS)으로 나눠 카드형 UI로 정리했습니다. 블루 계열의 신뢰감 있는 톤과 실제 알림톡 화면을 활용해 서비스 소개부터 요금 안내, 가입까지 자연스럽게 이어지도록 구성했습니다.',
+      process: [],
+      blocks: [],
+      output: '실제 서비스 홈페이지로 오픈해 운영 중입니다.',
+    },
+  },
+  {
+    id: 'siemens-simcenter-2023',
+    title: 'Siemens Simcenter Day 2023 행사 디자인',
+    category: 'print',
+    year: '2023',
+    // 썸네일 = 키노트 세션 사진 (상세 페이지 맨 위 이미지로도 사용)
+    thumbnail: '/projects/siemens-simcenter-2023/thumb.webp',
+    // 갤러리: 체험존 전경(크게) / X배너 목업 / 파트너 부스 / 메인 무대(크게)
+    images: [
+      '/projects/siemens-simcenter-2023/experience-zone.webp',
+      '/projects/siemens-simcenter-2023/banner.webp',
+      '/projects/siemens-simcenter-2023/booth.webp',
+      '/projects/siemens-simcenter-2023/stage.webp',
+    ],
+    // ⚠ description·overview·output 은 임시 문구입니다 — 확정 문구로 교체하세요.
+    description: '지멘스 Simcenter Day 2023 컨퍼런스의 포스터·배너·현장 사인물을 하나의 비주얼 시스템으로 디자인했습니다.',
+    role: '포스터·배너·현장 사인물 디자인',
+    tools: ['Illustrator', 'Photoshop'],
+    detailContent: {
+      overview:
+        '“Accelerate transformation. Transform the everyday.”라는 행사 메시지를 무한대(∞) 심볼과 딥 네이비·청록 컬러로 시각화했습니다. 메인 무대 스크린부터 X배너, 체험존 월그래픽, 세션 안내 사인까지 같은 그리드와 타이포 규칙을 적용해 행사장 전체가 하나의 브랜드 경험으로 읽히도록 구성했습니다.',
+      process: [],
+      blocks: [],
+      output: '2023년 7월 6일 코엑스 인터컨티넨탈 하모니볼룸·다이아몬드홀에서 열린 행사 현장에 메인 무대, 체험존, 부스, 세션장 사인물로 적용되었습니다.',
+    },
+  },
+  {
+    id: 'dabid-bi',
+    title: '다입찰 BI 로고 디자인',
+    category: 'branding',
+    year: '2026',
+    // 썸네일 = 최종 로고 (상세 페이지 맨 위 이미지로도 사용)
+    thumbnail: '/projects/dabid-bi/thumb.webp',
+    // 갤러리: BI 가이드(크게) / 로고 시안 / 심볼 / 봉투 적용(크게) / 뉴스레터 적용
+    images: [
+      '/projects/dabid-bi/bi-overview.webp',
+      '/projects/dabid-bi/logo-variations.webp',
+      '/projects/dabid-bi/symbol.webp',
+      '/projects/dabid-bi/envelope.webp',
+      '/projects/dabid-bi/newsletter.webp',
+    ],
+    // ⚠ description·overview·output 은 임시 문구입니다 — 확정 문구로 교체하세요.
+    description: '입찰 정보 서비스 다입찰의 로고와 심볼을 무드보드부터 최종 BI까지 설계했습니다.',
+    role: '무드보드, 로고 시안, 최종 로고·심볼',
+    tools: ['Illustrator'],
+    detailContent: {
+      overview:
+        '돋보기와 도형을 조합해 “쉬운 서칭, 빠른 서칭”을 뜻하는 심볼을 만들고, 슬로건 “DeepResearch. Find more. Win more.”와 함께 쓰는 로고 시스템을 설계했습니다. 블루 계열의 포인트 컬러와 SB 어그로·G마켓산스·Pretendard 서체 조합으로 여러 시안을 비교한 뒤 최종 로고를 확정했습니다.',
+      process: [],
+      blocks: [],
+      output: '확정된 로고와 심볼은 홈페이지, 우편 봉투, 뉴스레터 등 다입찰의 온·오프라인 접점에 적용되었습니다.',
+    },
+  },
+  sample({ id: 'print-02', title: 'Sample Poster Series', category: 'print', year: '2025', description: '출력·인쇄 프로젝트 자리입니다. 실제 작업으로 교체하세요.', role: 'Print Design', tools: ['Illustrator', 'Photoshop'] }),
   sample({ id: 'motion-02', title: 'Sample Title Sequence', category: 'motion', year: '2024', description: '모션 그래픽 프로젝트 자리입니다. 실제 작업으로 교체하세요.', role: 'Motion Design', tools: ['After Effects'] }),
   sample({ id: 'uiux-02', title: 'Sample Dashboard', category: 'uiux', year: '2024', description: 'UI/UX 프로젝트 자리입니다. 실제 작업으로 교체하세요.', role: 'UI / UX Design', tools: ['Figma'] }),
-  sample({ id: 'branding-02', title: 'Sample Campaign', category: 'branding', year: '2024', description: '광고 캠페인 프로젝트 자리입니다. 실제 작업으로 교체하세요.', role: 'Art Direction', tools: ['Photoshop', 'Premiere Pro'] }),
+  sample({ id: 'branding-02', title: 'Sample Campaign', category: 'branding', year: '2024', description: '브랜딩 프로젝트 자리입니다. 실제 작업으로 교체하세요.', role: 'Art Direction', tools: ['Photoshop', 'Premiere Pro'] }),
 ]
 
 export const getProject = (id: string) => projects.find((p) => p.id === id)

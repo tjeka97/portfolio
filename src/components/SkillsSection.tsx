@@ -5,9 +5,9 @@ import { gsap, useGSAP, prefersReducedMotion } from '../lib/motion'
 const CAPS = [
   { pre: 'VISUAL', key: 'DESIGN', note: 'Graphic · Editorial · Key Visual' },
   { pre: 'MOTION', key: 'DESIGN', note: 'Motion Graphics · Title · Video' },
-  { pre: 'DIGITAL', key: 'EXPERIENCE', note: 'UI / UX · Web · Interaction' },
-  { pre: 'CHARACTER', key: 'DESIGN', note: 'Concept · Variation · Animation' },
-  { pre: '', key: 'BRANDING', note: 'Identity · Campaign · Advertising' },
+  { pre: 'DIGITAL', key: 'EXPERIENCE', note: 'UI / UX · Interaction · Prototype' },
+  { pre: 'PRINT', key: 'DESIGN', note: 'Editorial · Poster · Print Spec' },
+  { pre: '', key: 'BRANDING', note: 'Identity · Graphic Assets · Application' },
 ]
 
 export default function SkillsSection() {

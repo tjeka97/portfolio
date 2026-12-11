@@ -11,3 +11,9 @@ Thumbs.db
 *.log
 .env
 .env.*
+
+# 원본 보관 폴더 — 사이트에는 public/ 의 다듬은 파일만 사용
+img/
+
+# 로컬 전용 설정
+.claude/settings.local.json

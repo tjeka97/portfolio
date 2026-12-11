@@ -26,7 +26,7 @@ export default function WorksSection() {
       if (prefersReducedMotion() || !grid.current) return
       const cards = grid.current.querySelectorAll('.work-card')
       cards.forEach((c, i) =>
-        gsap.fromTo(c, { y: 60, opacity: 0 }, { y: 0, opacity: 1, duration: 1.1, ease: 'expo.out', delay: (i % 2) * 0.1, scrollTrigger: { trigger: c, start: 'top 92%', once: true } }),
+        gsap.fromTo(c, { y: 60, opacity: 0 }, { y: 0, opacity: 1, duration: 1.1, ease: 'expo.out', delay: (i % 3) * 0.08, scrollTrigger: { trigger: c, start: 'top 92%', once: true } }),
       )
       ScrollTrigger.refresh()
     },
@@ -50,9 +50,10 @@ export default function WorksSection() {
           <ProjectFilter value={filter} onChange={setFilter} />
         </div>
 
-        <div ref={grid} className="mt-10 grid grid-cols-1 gap-x-[clamp(16px,2.6vw,40px)] gap-y-[clamp(56px,6vw,96px)] md:grid-cols-2">
-          {list.map((p, i) => (
-            <div key={p.id} className={i % 2 === 1 ? 'md:mt-[clamp(0px,8vw,140px)]' : ''}>
+        {/* 모바일 1열 · 태블릿 2열 · 데스크톱 3열 */}
+        <div ref={grid} className="mt-10 grid grid-cols-1 gap-x-[clamp(16px,2vw,32px)] gap-y-[clamp(48px,5vw,80px)] md:grid-cols-2 lg:grid-cols-3">
+          {list.map((p) => (
+            <div key={p.id}>
               <ProjectCard project={p} index={projects.indexOf(p)} />
             </div>
           ))}

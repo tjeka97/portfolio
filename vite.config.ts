@@ -25,5 +25,6 @@ export default defineConfig({
     modulePreload: false,
     rollupOptions: { output: { format: 'iife' } },
   },
-  server: { port: 5190 },
+  // img/ 는 원본 보관 폴더 — 감시하면 파일 복사 중 잠금(EBUSY)으로 개발 서버가 꺼짐
+  server: { port: 5190, watch: { ignored: ['**/img/**'] } },
 })

@@ -4,13 +4,17 @@
  * (실제 주소가 없는 항목에 임의 주소를 넣지 마세요.)
  */
 export const site = {
-  name: 'YOUR NAME',
-  role: 'Visual & Motion Designer',
-  roles: ['Visual Design', 'Motion Graphics', 'UI / UX', 'Character'],
+  /** 브라우저 탭 제목 */
+  title: 'HI, Portfolio',
+  name: 'HONG-SEODAM',
+  /** 한글 이름 (현재 화면에는 영문 name 사용) */
+  nameKo: '홍서담',
+  role: 'Visual Designer & Motion Graphics',
+  roles: ['Motion Graphics', 'UI / UX', 'Print', 'Branding'],
   location: 'Seoul, KR',
   /** 빈 값이면 숨김 */
   contact: {
-    email: '',
+    email: 'lucki22@naver.com',
     instagram: '',
     behance: '',
     linkedin: '',

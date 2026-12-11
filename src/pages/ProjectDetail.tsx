@@ -1,6 +1,6 @@
 import { useRef } from 'react'
 import { Link, useParams } from 'react-router-dom'
-import { ArrowLeft, ArrowRight } from 'lucide-react'
+import { ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react'
 import { gsap, useGSAP, prefersReducedMotion } from '../lib/motion'
 import { categoryLabel, getProject, projects } from '../data/projects'
 import Media from '../components/Media'
@@ -8,6 +8,7 @@ import SplitLines from '../components/SplitLines'
 import Footer from '../components/Footer'
 import NotFound from './NotFound'
 import { asset } from '../lib/asset'
+import { site } from '../config/site'
 
 export default function ProjectDetail() {
   const { id = '' } = useParams()
@@ -17,7 +18,7 @@ export default function ProjectDetail() {
   useGSAP(
     () => {
       if (!project) return
-      document.title = `${project.title} — Creative Portfolio`
+      document.title = `${project.title} — ${site.title}`
       if (prefersReducedMotion()) return
       const q = gsap.utils.selector(root)
       gsap.from(q('.pd-title .line-mask > span'), { yPercent: 115, duration: 1.3, ease: 'expo.out', stagger: 0.08, delay: 0.1 })
@@ -85,7 +86,8 @@ export default function ProjectDetail() {
         </div>
       </section>
 
-      {/* 4. DESIGN PROCESS */}
+      {/* 4. DESIGN PROCESS — process 가 비어 있으면 섹션 숨김 */}
+      {d.process.length > 0 && (
       <section data-theme="dark" className="bg-ink py-[clamp(80px,10vw,160px)] text-white">
         <div className="wrap">
           <h2 className="pd-reveal display fs-title">PROCESS<span className="text-purple">.</span></h2>
@@ -100,8 +102,10 @@ export default function ProjectDetail() {
           </ol>
         </div>
       </section>
+      )}
 
-      {/* 카테고리별 전용 구성 (UI Screens / Storyboard / Identity System / Variations …) */}
+      {/* 카테고리별 전용 구성 (UI Screens / Storyboard / Identity System / Variations …) — blocks 가 비어 있으면 숨김 */}
+      {d.blocks.length > 0 && (
       <section data-theme="light" className="bg-paper py-[clamp(80px,10vw,160px)] text-ink">
         <div className="wrap flex flex-col gap-[clamp(72px,9vw,140px)]">
           {d.blocks.map((b, i) => (
@@ -122,17 +126,27 @@ export default function ProjectDetail() {
           ))}
         </div>
       </section>
+      )}
 
       {/* 5. FINAL OUTPUT + 6. GALLERY */}
       <section data-theme="dark" className="bg-ink py-[clamp(80px,10vw,160px)] text-white">
         <div className="wrap">
           <div className="pd-reveal flex flex-wrap items-end justify-between gap-6">
             <h2 className="display fs-title">FINAL<br />OUTPUT<span className="text-purple">.</span></h2>
-            <p className="max-w-[420px] text-[17px] leading-relaxed text-white/70">{d.output}</p>
+            <div className="max-w-[420px]">
+              <p className="text-[17px] leading-relaxed text-white/70">{d.output}</p>
+              {project.link && (
+                <a href={project.link} target="_blank" rel="noopener noreferrer" className="mono mt-5 inline-flex items-center gap-2 border-b border-purple pb-1 text-[15px] text-white transition-colors hover:text-purple">
+                  {project.link.replace(/^https?:\/\//, '')}
+                  <ArrowUpRight className="h-4 w-4" aria-hidden />
+                </a>
+              )}
+            </div>
           </div>
           <div className="mt-12 grid grid-cols-1 gap-4 md:grid-cols-6">
             {(project.images.length ? project.images : ['', '', '']).map((src, i) => (
-              <div key={i} className={`pd-reveal overflow-hidden bg-graphite ${i % 3 === 0 ? 'aspect-[16/9] md:col-span-6' : 'aspect-[4/3] md:col-span-3'}`}>
+              /* 영상 캡처 등 16:9 소스가 잘리지 않도록 모두 16:9 — 3장 단위로 [크게 1 + 나란히 2] */
+              <div key={i} className={`pd-reveal aspect-video overflow-hidden bg-graphite ${i % 3 === 0 ? 'md:col-span-6' : 'md:col-span-3'}`}>
                 <Media src={src} alt={`${project.title} gallery ${i + 1}`} seed={`${project.id}-g${i}`} tone="dark" caption="Gallery slot" />
               </div>
             ))}
