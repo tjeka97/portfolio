@@ -57,7 +57,7 @@ export default function ShowcaseSection() {
 
   return (
     <section ref={root} data-theme="dark" className="relative flex h-[100svh] flex-col items-center justify-center overflow-hidden bg-ink text-white" aria-label="작업 미리보기">
-      <div className="sc-stage relative h-[clamp(240px,34vh,340px)] w-[clamp(170px,12.5vw,240px)]">
+      <div className="sc-stage relative aspect-[3/4] h-[clamp(240px,34vh,340px)]">
         <div className="sc-stack absolute inset-0">
           {showcase.map((c, i) => (
             <div

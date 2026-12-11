@@ -5,9 +5,9 @@ import { site, type ContactKey } from '../config/site'
 import SplitLines from './SplitLines'
 import Footer from './Footer'
 
-const LABELS: Record<ContactKey, string> = { email: 'Email', instagram: 'Instagram', behance: 'Behance', linkedin: 'LinkedIn' }
+const LABELS: Record<ContactKey, string> = { email: 'Email', phone: 'Phone', instagram: 'Instagram', behance: 'Behance', linkedin: 'LinkedIn' }
 
-const toHref = (k: ContactKey, v: string) => (k === 'email' ? `mailto:${v}` : v.startsWith('http') ? v : `https://${v}`)
+const toHref = (k: ContactKey, v: string) => (k === 'email' ? `mailto:${v}` : k === 'phone' ? `tel:${v.replace(/[^0-9+]/g, '')}` : v.startsWith('http') ? v : `https://${v}`)
 
 export default function ContactSection() {
   const root = useRef<HTMLElement>(null)
@@ -28,14 +28,14 @@ export default function ContactSection() {
       <div className="wrap relative pb-[clamp(64px,8vw,120px)] pt-[clamp(120px,14vw,220px)]">
         <p className="label text-purple">( 05 ) Contact</p>
         <h2 className="contact-title display mt-6 fs-title">
-          <SplitLines lines={["LET'S MAKE", 'SOMETHING', <span className="text-purple">UNEXPECTED.</span>]} />
+          <SplitLines lines={["LET'S MAKE", 'SOMETHING', <span className="text-purple">SPECIAL.</span>]} />
         </h2>
 
         {links.length > 0 ? (
-          <ul className="mt-[clamp(48px,6vw,96px)] grid grid-cols-1 border-t border-ink/15 sm:grid-cols-2 lg:grid-cols-4">
+          <ul className={`mt-[clamp(48px,6vw,96px)] grid grid-cols-1 border-t border-ink/15 sm:grid-cols-2 ${links.length > 2 ? 'lg:grid-cols-4' : ''}`}>
             {links.map((k) => (
               <li key={k} className="border-b border-ink/15 sm:[&:nth-child(odd)]:border-r lg:border-r lg:last:border-r-0">
-                <a href={toHref(k, site.contact[k])} target={k === 'email' ? undefined : '_blank'} rel="noreferrer" className="group flex items-center justify-between gap-4 px-1 py-6 sm:px-5">
+                <a href={toHref(k, site.contact[k])} target={k === 'email' || k === 'phone' ? undefined : '_blank'} rel="noreferrer" className="group flex items-center justify-between gap-4 px-1 py-6 sm:px-5">
                   <span>
                     <span className="label block text-gray">{LABELS[k]}</span>
                     <span className="mono mt-1 block break-all fs-body font-medium">{site.contact[k].replace(/^https?:\/\//, '')}</span>

@@ -15,6 +15,7 @@ export const site = {
   /** 빈 값이면 숨김 */
   contact: {
     email: 'lucki22@naver.com',
+    phone: '010-3937-2276',
     instagram: '',
     behance: '',
     linkedin: '',

@@ -14,14 +14,15 @@ export interface ShowcaseCard {
 }
 
 export const showcase: ShowcaseCard[] = [
-  { image: '', alt: '작업 이미지 01' },
-  { image: '', alt: '작업 이미지 02' },
-  { image: '', alt: '작업 이미지 03' },
-  { image: '', alt: '작업 이미지 04' },
-  { image: '', alt: '작업 이미지 05' },
-  { image: '', alt: '작업 이미지 06' },
-  { image: '', alt: '작업 이미지 07' },
-  { image: '', alt: '작업 이미지 08' },
-  { image: '', alt: '작업 이미지 09' },
-  { image: '', alt: '작업 이미지 10' },
+  // 원본: img/Showcase/Frame N.png → 3:4 크롭. 맨 앞 카드 = Frame 7
+  { image: '/showcase/01-frame-7.webp', alt: '2024 한화손해보험 연도대상 포스터' },
+  { image: '/showcase/02-frame-2.webp', alt: 'Jumping into FS Day 포스터' },
+  { image: '/showcase/03-frame-3.webp', alt: '2024 EA Open House 포스터' },
+  { image: '/showcase/04-frame-4.webp', alt: '2024 AWS Family Day 포스터' },
+  { image: '/showcase/05-frame-5.webp', alt: '2023 Bottega Veneta Kick Off Meeting 포스터' },
+  { image: '/showcase/06-frame-6.webp', alt: 'Siemens Simcenter Day 2023 포스터' },
+  { image: '/showcase/07-frame-8.webp', alt: '다보냄 × 토스페이 혜택 프로모션' },
+  { image: '/showcase/08-frame-9.webp', alt: '문자·알림톡·RCS 서비스 소개서 배너' },
+  { image: '/showcase/09-frame-10.webp', alt: '문자·알림톡 발송 비용 20% SAVE 배너' },
+  { image: '/showcase/10-frame-11.webp', alt: '2024 SAP 인턴십 채용 포스터' },
 ]

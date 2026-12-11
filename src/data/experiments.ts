@@ -6,15 +6,15 @@
 export interface Experiment {
   id: string
   title: string
-  type: 'AI Visual' | '3D Artwork' | 'Character Design' | 'Experimental Graphics'
+  type?: 'AI Visual' | '3D Artwork' | 'Character Design' | 'Experimental Graphics'
   image: string
   sample?: boolean
 }
 
 export const experiments: Experiment[] = [
-  { id: 'exp-01', title: 'Sample — Chrome Study', type: '3D Artwork', image: '', sample: true },
-  { id: 'exp-02', title: 'Sample — Generated Forms', type: 'AI Visual', image: '', sample: true },
-  { id: 'exp-03', title: 'Sample — Type Distortion', type: 'Experimental Graphics', image: '', sample: true },
-  { id: 'exp-04', title: 'Sample — Creature Sketch', type: 'Character Design', image: '', sample: true },
-  { id: 'exp-05', title: 'Sample — Orbit Loop', type: '3D Artwork', image: '', sample: true },
+  // MOGU 표정 컷 — 카드 비율 4:5 에 맞춰 크롭
+  { id: 'mogu', title: 'MOGU', type: 'Character Design', image: '/lab/mogu/expression.webp' },
+  // 빈칸 — 작업이 생기면 title·type·image 를 채우세요
+  { id: 'lab-02', title: 'Coming soon', image: '', sample: true },
+  { id: 'lab-03', title: 'Coming soon', image: '', sample: true },
 ]
