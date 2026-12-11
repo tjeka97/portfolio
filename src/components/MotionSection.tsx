@@ -62,7 +62,7 @@ export default function MotionSection() {
                   <span className="display fs-sub transition-colors duration-300 group-hover:text-purple">{p.title}</span>
                   <span className="hidden aspect-video overflow-hidden md:block">
                     <span className="block h-full w-full scale-90 opacity-0 transition-all duration-500 ease-expo group-hover:scale-100 group-hover:opacity-100">
-                      <VideoPreview src={p.previewVideo} seed={p.id + '-v'} title={p.title} />
+                      <VideoPreview src={p.previewVideo} poster={p.thumbnail || undefined} seed={p.id + '-v'} title={p.title} hoverOnly />
                     </span>
                   </span>
                   <span className="mono text-[15px] text-white/60">{p.year}</span>

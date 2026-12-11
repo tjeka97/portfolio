@@ -89,7 +89,7 @@ const opening = (o: { id: string; title: string; date: string; description: stri
   year: '2024',
   thumbnail: `/projects/${o.id}/thumb.webp`,
   video: `/projects/${o.id}/main.mp4`,
-  previewVideo: `/projects/${o.id}/main.mp4`,
+  previewVideo: `/projects/${o.id}/preview.mp4`, // 홈 미리보기용 8초 클립
   images: [],
   description: o.description,
   role: '오프닝 영상 구성, 모션 그래픽, 편집',
@@ -105,7 +105,7 @@ export const projects: Project[] = [
     year: '2024',
     thumbnail: '/projects/gsitm-sap/thumb.webp',
     video: '/projects/gsitm-sap/main.mp4',
-    previewVideo: '/projects/gsitm-sap/main.mp4',
+    previewVideo: '/projects/gsitm-sap/preview.mp4', // 홈 미리보기용 8초 클립
     // 영상 핵심 장면 캡처: 00:26 핵심 모듈 / 00:14 패키지 소개 / 00:41 비용 절감
     images: ['/projects/gsitm-sap/scene-01.jpg', '/projects/gsitm-sap/scene-02.jpg', '/projects/gsitm-sap/scene-03.jpg'],
     // ⚠ description·overview·output 은 임시 문구입니다 — 확정 문구로 교체하세요.
