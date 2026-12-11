@@ -10,8 +10,8 @@
 
 export const CATEGORIES = [
   { id: 'motion', label: 'Motion Graphics' },
-  { id: 'uiux', label: 'UI / UX' },
-  { id: 'print', label: 'Print' },
+  { id: 'uiux', label: 'UI / UX · Web' },
+  { id: 'print', label: 'Print · Sign' },
   { id: 'branding', label: 'Branding' },
 ] as const
 
@@ -37,6 +37,8 @@ export interface Project {
   video?: string
   /** 미리보기용 짧은 영상 (모션 섹션) */
   previewVideo?: string
+  /** 여러 편짜리 영상 — 상세 페이지 상단 플레이어 아래에 목록으로 표시, 누르면 전환 */
+  videos?: { title: string; src: string; poster?: string; meta?: string }[]
   /** 결과물 바로가기 링크 (상세 페이지 FINAL OUTPUT 에 버튼으로 표시) */
   link?: string
   sample?: boolean
@@ -77,6 +79,22 @@ const sample = (p: Omit<Project, 'detailContent' | 'sample' | 'thumbnail' | 'ima
   sample: true,
   detailContent: makeDetail(p.category),
   ...p,
+})
+
+/** 행사 오프닝 영상 — 개별 모션 프로젝트 (public/projects/<id>/main.mp4 · thumb.webp) */
+const opening = (o: { id: string; title: string; date: string; description: string; overview: string }): Project => ({
+  id: o.id,
+  title: o.title,
+  category: 'motion',
+  year: '2024',
+  thumbnail: `/projects/${o.id}/thumb.webp`,
+  video: `/projects/${o.id}/main.mp4`,
+  previewVideo: `/projects/${o.id}/main.mp4`,
+  images: [],
+  description: o.description,
+  role: '오프닝 영상 구성, 모션 그래픽, 편집',
+  tools: ['After Effects', 'Premiere Pro', 'Illustrator'],
+  detailContent: { overview: o.overview, process: [], blocks: [], output: `${o.date} 행사 현장의 메인 스크린에서 개막 영상으로 상영되었습니다.` },
 })
 
 export const projects: Project[] = [
@@ -177,8 +195,21 @@ export const projects: Project[] = [
       output: '확정된 로고와 심볼은 홈페이지, 우편 봉투, 뉴스레터 등 다입찰의 온·오프라인 접점에 적용되었습니다.',
     },
   },
-  sample({ id: 'print-02', title: 'Sample Poster Series', category: 'print', year: '2025', description: '출력·인쇄 프로젝트 자리입니다. 실제 작업으로 교체하세요.', role: 'Print Design', tools: ['Illustrator', 'Photoshop'] }),
-  sample({ id: 'motion-02', title: 'Sample Title Sequence', category: 'motion', year: '2024', description: '모션 그래픽 프로젝트 자리입니다. 실제 작업으로 교체하세요.', role: 'Motion Design', tools: ['After Effects'] }),
+  sample({ id: 'print-02', title: 'Sample Poster Series', category: 'print', year: '2025', description: '인쇄·사인물 프로젝트 자리입니다. 실제 작업으로 교체하세요.', role: 'Print Design', tools: ['Illustrator', 'Photoshop'] }),
+  // ── 행사 오프닝 영상 4편 — 각각 개별 프로젝트 ──
+  // ⚠ 제목·description·role·overview·output 은 임시 문구 — 확정 문구로 교체하세요. 상세 이미지는 추후 img/ 폴더로 받아 추가
+  opening({ id: 'cid-busan-2024', title: 'Corporate Innovation Day 부산 오프닝', date: '04.22',
+    description: 'SAP Corporate Innovation Day 부산 행사의 시작을 여는 오프닝 영상입니다.',
+    overview: '행사 키워드 “Unleashed”를 중심으로 브랜드 블루와 기하학 패턴을 키네틱 타이포그래피로 풀어, 대형 스크린에서 첫 몇 초 안에 행사 메시지가 각인되도록 구성했습니다.' }),
+  opening({ id: 'lotte-opening-2024', title: '롯데 행사 오프닝', date: '05.09',
+    description: '롯데 기업 행사의 개막을 알리는 오프닝 영상입니다.',
+    overview: '데이터센터 실사 소스에 라인 그래픽과 빛의 흐름을 더해, 디지털 전환과 기술 인프라를 상징하는 시네마틱한 오프닝으로 구성했습니다.' }),
+  opening({ id: 'teamviewer-xday-2024', title: 'TeamViewer Experience Day 오프닝', date: '06.18',
+    description: 'TeamViewer Experience Day의 슬로건 “Find Your Better”를 담은 오프닝 영상입니다.',
+    overview: '네온 라인 화살표와 아웃라인·솔리드 타이포 대비로 “Find Your Better” 메시지에 리듬을 주고, 브랜드 네이비 배경 위에서 그래픽 중심의 키네틱 모션으로 완성했습니다.' }),
+  opening({ id: 'loca-newday-2024', title: 'LOCA NEW DAY, EZL 오프닝', date: '10.31',
+    description: 'LOCA 신규 서비스 EZL 발표 행사 “NEW DAY, EZL”의 오프닝 영상입니다.',
+    overview: '시네마스코프 비율의 실사 영상에 “Easy Link, Easy Life” 카피와 EZL 로고를 얹어, 일상의 이동을 가볍게 만드는 서비스의 메시지를 감성적인 톤으로 전달했습니다.' }),
   sample({ id: 'uiux-02', title: 'Sample Dashboard', category: 'uiux', year: '2024', description: 'UI/UX 프로젝트 자리입니다. 실제 작업으로 교체하세요.', role: 'UI / UX Design', tools: ['Figma'] }),
   sample({ id: 'branding-02', title: 'Sample Campaign', category: 'branding', year: '2024', description: '브랜딩 프로젝트 자리입니다. 실제 작업으로 교체하세요.', role: 'Art Direction', tools: ['Photoshop', 'Premiere Pro'] }),
 ]

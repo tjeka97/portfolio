@@ -1,4 +1,4 @@
-import { useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react'
 import { gsap, useGSAP, prefersReducedMotion } from '../lib/motion'
@@ -14,6 +14,10 @@ export default function ProjectDetail() {
   const { id = '' } = useParams()
   const project = getProject(id)
   const root = useRef<HTMLElement>(null)
+  // 여러 편짜리 영상: 재생 중인 편 + 목록에서 고른 뒤엔 바로 재생
+  const [active, setActive] = useState(0)
+  const [autoplay, setAutoplay] = useState(false)
+  useEffect(() => { setActive(0); setAutoplay(false) }, [id])
 
   useGSAP(
     () => {
@@ -34,6 +38,8 @@ export default function ProjectDetail() {
   const next = projects[(idx + 1) % projects.length]
   const d = project.detailContent
   const isMotion = project.category === 'motion'
+  const vids = project.videos ?? []
+  const hero = vids.length ? vids[Math.min(active, vids.length - 1)] : project.video ? { src: project.video, poster: project.thumbnail } : null
 
   return (
     <main ref={root}>
@@ -53,12 +59,34 @@ export default function ProjectDetail() {
         </div>
         <div className="wrap mt-[clamp(40px,5vw,80px)]">
           <div className="pd-hero-media aspect-[16/9] overflow-hidden bg-graphite">
-            {isMotion && project.video ? (
-              <video src={asset(project.video)} poster={asset(project.thumbnail) || undefined}controls playsInline preload="metadata" className="h-full w-full object-cover" />
+            {isMotion && hero ? (
+              <video key={hero.src} src={asset(hero.src)} poster={asset(hero.poster || project.thumbnail) || undefined} controls playsInline autoPlay={autoplay} preload="metadata" className="h-full w-full bg-black object-contain" />
             ) : (
               <Media src={project.thumbnail} alt={project.title} seed={project.id} tone="dark" caption={isMotion ? 'Main video slot — add video' : 'Hero image — replace'} />
             )}
           </div>
+          {vids.length > 1 && (
+            <ol className="mt-5 grid grid-cols-2 gap-x-4 gap-y-6 md:grid-cols-4" aria-label="영상 목록">
+              {vids.map((v, i) => {
+                const on = i === active
+                return (
+                  <li key={v.src}>
+                    <button type="button" aria-pressed={on} onClick={() => { setActive(i); setAutoplay(true) }} className="group block w-full text-left">
+                      <span className={`relative block aspect-video overflow-hidden bg-graphite outline outline-2 -outline-offset-2 transition-[outline-color] duration-300 ${on ? 'outline-purple' : 'outline-transparent'}`}>
+                        {v.poster && <img src={asset(v.poster)} alt="" loading="lazy" className={`h-full w-full object-cover transition-opacity duration-300 ${on ? 'opacity-100' : 'opacity-45 group-hover:opacity-90'}`} />}
+                        {on && <span className="mono absolute left-2 top-2 bg-purple px-1.5 py-0.5 text-[12px] text-white">Now playing</span>}
+                      </span>
+                      <span className="mt-3 flex items-baseline gap-3">
+                        <span className="mono text-[14px] text-purple">{String(i + 1).padStart(2, '0')}</span>
+                        <span className={`text-[15px] font-medium leading-snug transition-colors ${on ? 'text-white' : 'text-white/60 group-hover:text-white'}`}>{v.title}</span>
+                      </span>
+                      {v.meta && <span className="mono mt-1 block pl-8 text-[13px] text-white/40">{v.meta}</span>}
+                    </button>
+                  </li>
+                )
+              })}
+            </ol>
+          )}
         </div>
       </section>
 
@@ -143,6 +171,8 @@ export default function ProjectDetail() {
               )}
             </div>
           </div>
+          {/* 영상 프로젝트는 이미지가 들어오기 전까지 갤러리 자리표시를 숨김 */}
+          {(project.images.length > 0 || (vids.length === 0 && !project.video)) && (
           <div className="mt-12 grid grid-cols-1 gap-4 md:grid-cols-6">
             {(project.images.length ? project.images : ['', '', '']).map((src, i) => (
               /* 영상 캡처 등 16:9 소스가 잘리지 않도록 모두 16:9 — 3장 단위로 [크게 1 + 나란히 2] */
@@ -151,6 +181,7 @@ export default function ProjectDetail() {
               </div>
             ))}
           </div>
+          )}
         </div>
       </section>
 

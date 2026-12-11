@@ -1,6 +1,7 @@
 import { useRef } from 'react'
 import { gsap, useGSAP, prefersReducedMotion } from '../lib/motion'
 import SplitLines from './SplitLines'
+import HeroGlobe from './HeroGlobe'
 import { site } from '../config/site'
 
 let introPlayed = false
@@ -27,9 +28,11 @@ export default function HeroSection() {
       if (reduce) return
       tl.from(q('.hero-title .line-mask > span'), { yPercent: 115, duration: 1.4, stagger: 0.1 }, '-=0.45')
         .from(q('.hero-fade'), { y: 24, opacity: 0, duration: 1, stagger: 0.08 }, '<0.4')
+        .from(q('.hero-globe'), { opacity: 0, scale: 0.86, duration: 1.8 }, '<')
 
       // ── 스크롤: 타이틀이 살짝 밀려 올라가며 흐려짐 ──
       gsap.to(q('.hero-title'), { yPercent: -18, opacity: 0.15, ease: 'none', scrollTrigger: { trigger: root.current, start: 'top top', end: 'bottom top', scrub: true } })
+      gsap.to(q('.hero-globe'), { yPercent: 14, scale: 0.92, ease: 'none', scrollTrigger: { trigger: root.current, start: 'top top', end: 'bottom top', scrub: true } })
     },
     { scope: root },
   )
@@ -45,7 +48,12 @@ export default function HeroSection() {
       {/* 배경 미세 그리드 */}
       <div className="pointer-events-none absolute inset-0 opacity-[0.07]" style={{ backgroundImage: 'linear-gradient(#fff 1px,transparent 1px),linear-gradient(90deg,#fff 1px,transparent 1px)', backgroundSize: '120px 120px' }} />
       {/* 은은한 퍼플 광원 */}
-      <div className="pointer-events-none absolute left-1/2 top-1/2 h-[70vmin] w-[70vmin] -translate-x-1/2 -translate-y-1/2 rounded-full bg-purple/25 blur-[120px]" />
+      <div className="pointer-events-none absolute left-[30%] top-1/2 h-[60vmin] w-[60vmin] -translate-x-1/2 -translate-y-1/2 rounded-full bg-purple/15 blur-[120px]" />
+      {/* 키비주얼 — 타이틀 우측 지구 (모바일에선 뒤로 흐리게) */}
+      <div className="pointer-events-none absolute right-[-32vw] top-[8%] aspect-square w-[100vw] opacity-45 md:right-0 md:top-1/2 md:w-[min(52vw,760px)] md:-translate-y-1/2 md:opacity-100">
+        <div className="absolute inset-[22%] rounded-full bg-purple/25 blur-[90px]" />
+        <HeroGlobe className="hero-globe relative block h-full w-full" />
+      </div>
 
       <div className="wrap relative z-10 flex flex-1 flex-col justify-center pt-28">
         <p className="hero-fade label mb-6 text-lavender">[ Personal Creative Portfolio — {new Date().getFullYear()} ]</p>

@@ -40,7 +40,7 @@ export default function WorksSection() {
           <div>
             <p className="label text-purple">( 01 ) Selected Works</p>
             <h2 className="works-title display mt-4 fs-title">
-              <SplitLines lines={['SELECTED', <>WORKS<sup className="mono ml-2 align-top text-[0.18em] font-medium tracking-normal text-purple">({String(projects.length).padStart(2, '0')})</sup></>]} />
+              <SplitLines lines={['SELECTED', 'WORKS']} />
             </h2>
           </div>
           <p className="max-w-[340px] pb-3 text-[16px] leading-relaxed text-gray">카테고리를 골라 작업을 살펴보세요. 각 프로젝트를 누르면 상세 과정을 볼 수 있습니다.</p>

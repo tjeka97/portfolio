@@ -9,7 +9,7 @@ const PHILOSOPHY = [
   { k: 'Craft in detail', v: '작은 간격과 타이밍까지 완성도를 다듬습니다.' },
 ]
 
-const FIELDS = ['Visual Design', 'Motion Graphics', 'UI / UX', 'Print', 'Branding']
+const FIELDS = ['Visual Design', 'Motion Graphics', 'UI / UX · Web', 'Print · Sign', 'Branding']
 
 /** 프로필 이미지 경로 — public/profile.jpg 처럼 넣고 경로를 입력하세요. */
 const PROFILE_IMAGE = ''

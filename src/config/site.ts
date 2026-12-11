@@ -10,7 +10,7 @@ export const site = {
   /** 한글 이름 (현재 화면에는 영문 name 사용) */
   nameKo: '홍서담',
   role: 'Visual Designer & Motion Graphics',
-  roles: ['Motion Graphics', 'UI / UX', 'Print', 'Branding'],
+  roles: ['Motion Graphics', 'UI / UX · Web', 'Print · Sign', 'Branding'],
   location: 'Seoul, KR',
   /** 빈 값이면 숨김 */
   contact: {

@@ -14,6 +14,6 @@ export interface Discipline {
 export const disciplines: Discipline[] = [
   { title: '모션 그래픽', word: 'MOTION', desc: ['움직임으로 이야기를 전하는', '영상과 모션 그래픽을 만듭니다.'], glow: '#853CFF', tone: 'dark' },
   { title: 'UI·UX 디자인', word: 'INTERFACE', desc: ['쓰는 사람의 흐름을 먼저 보고', '화면과 경험을 설계합니다.'], glow: '#B99AFF', tone: 'dark' },
-  { title: '출력·인쇄', word: 'PRINT', desc: ['화면 밖에서도 완성도를 지키는', '인쇄물과 출력물을 디자인합니다.'], glow: '#853CFF', tone: 'light' },
+  { title: '인쇄·사인물', word: 'PRINT', desc: ['화면 밖에서도 완성도를 지키는', '인쇄물과 사인물을 디자인합니다.'], glow: '#853CFF', tone: 'light' },
   { title: '브랜딩', word: 'IDENTITY', desc: ['기억에 남는 얼굴을 위해', '아이덴티티와 출력물을 만듭니다.'], glow: '#c9b0ff', tone: 'dark' },
 ]
