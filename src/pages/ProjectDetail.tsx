@@ -12,26 +12,31 @@ import { site } from '../config/site'
 
 type HeroItem = { kind: 'image'; src: string } | { kind: 'video'; src: string; poster?: string }
 
-/** 대표 영역에 띄울 수 있는 미디어 목록 — 대표(영상 또는 썸네일) → 추가 영상 → 갤러리 이미지 순 */
-function heroItems(p: Project): HeroItem[] {
-  const items: HeroItem[] = []
-  if (p.video) items.push({ kind: 'video', src: p.video, poster: p.thumbnail })
-  else if (p.thumbnail) items.push({ kind: 'image', src: p.thumbnail })
-  for (const v of p.videos ?? []) items.push({ kind: 'video', src: v.src, poster: v.poster })
-  for (const src of p.images) if (src) items.push({ kind: 'image', src })
-  return items
-}
-
 const SLOTS = 4
+
+/**
+ * 대표 영역 미디어
+ * · main: 처음 보이는 것 — 대표 영상이 있으면 영상, 없으면 썸네일
+ * · slots: 미리보기 4칸 — 대표 영상(있을 때) → 상세 이미지 → 상세 영상 순, 최대 4개
+ */
+function heroMedia(p: Project): { main?: HeroItem; slots: HeroItem[] } {
+  const main: HeroItem | undefined = p.video ? { kind: 'video', src: p.video, poster: p.thumbnail } : p.thumbnail ? { kind: 'image', src: p.thumbnail } : undefined
+  const slots: HeroItem[] = []
+  if (p.video && main) slots.push(main)
+  for (const src of p.images) if (src) slots.push({ kind: 'image', src })
+  for (const v of p.videos ?? []) slots.push({ kind: 'video', src: v.src, poster: v.poster })
+  return { main, slots: slots.slice(0, SLOTS) }
+}
 
 export default function ProjectDetail() {
   const { id = '' } = useParams()
   const project = getProject(id)
   const root = useRef<HTMLElement>(null)
   // 대표 영역에 띄운 미디어 + 미리보기를 눌러 영상으로 바꿨을 땐 바로 재생
-  const [active, setActive] = useState(0)
+  // active: 고른 미리보기 칸 번호, null 이면 처음 상태(대표 영상 또는 썸네일)
+  const [active, setActive] = useState<number | null>(null)
   const [autoplay, setAutoplay] = useState(false)
-  useEffect(() => { setActive(0); setAutoplay(false) }, [id])
+  useEffect(() => { setActive(null); setAutoplay(false) }, [id])
 
   useGSAP(
     () => {
@@ -52,11 +57,12 @@ export default function ProjectDetail() {
   const idx = projects.indexOf(project)
   const next = projects[(idx + 1) % projects.length]
   const d = project.detailContent
-  // 미리보기는 4칸 고정 — 앞에서부터 4개만 사용 (5번째 이후 항목은 표시하지 않음)
-  const items = heroItems(project).slice(0, SLOTS)
-  const cur = items[Math.min(active, items.length - 1)]
-  // 항목이 2개 이상일 때 표시. 비는 칸은 개발 화면에서만 빈칸 표시
-  const showThumbs = items.length > 1 || import.meta.env.DEV
+  // 미리보기는 4칸 고정 — 5번째 이후 항목은 표시하지 않음
+  const { main, slots: items } = heroMedia(project)
+  const sel = active ?? (project.video ? 0 : -1) // 테두리 표시할 칸 (-1: 썸네일 상태라 없음)
+  const cur = sel >= 0 ? items[sel] : main
+  // 대표 영상만 있는 경우(칸 1개 = 대표 자신)는 숨김. 비는 칸은 개발 화면에서만 빈칸 표시
+  const showThumbs = items.length > (project.video ? 1 : 0) || import.meta.env.DEV
   const slotCount = SLOTS
 
   const info: [string, string][] = [
@@ -102,7 +108,7 @@ export default function ProjectDetail() {
                     </li>
                   ) : null
                 }
-                const on = i === active
+                const on = i === sel
                 const thumb = it.kind === 'video' ? it.poster : it.src
                 return (
                   <li key={`${it.src}-${i}`} className="pd-thumb">
@@ -110,7 +116,8 @@ export default function ProjectDetail() {
                       type="button"
                       aria-pressed={on}
                       aria-label={`${it.kind === 'video' ? '영상' : '이미지'} ${i + 1} 보기`}
-                      onClick={() => { setActive(i); setAutoplay(it.kind === 'video') }}
+                      // 썸네일이 대표인 프로젝트는 선택된 칸을 다시 누르면 썸네일로 돌아감
+                      onClick={() => { if (on && !project.video) { setActive(null); setAutoplay(false) } else { setActive(i); setAutoplay(it.kind === 'video') } }}
                       className="group relative block aspect-video w-full overflow-hidden bg-graphite"
                     >
                       {thumb && <img src={asset(thumb)} alt="" loading="lazy" className={`h-full w-full object-cover transition-[opacity,transform] duration-500 ease-expo group-hover:scale-[1.04] ${on ? 'opacity-100' : 'opacity-50 group-hover:opacity-90'}`} />}
