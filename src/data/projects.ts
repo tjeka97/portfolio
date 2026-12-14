@@ -275,8 +275,25 @@ export const projects: Project[] = [
       output: '2026년 5월 한 달간 이벤트 페이지로 운영되었습니다.',
     },
   },
-  // 빈 UI/UX 자리 — 실제 작업으로 채울 때 sample() 대신 일반 항목으로 바꾸세요
-  sample({ id: 'uiux-03', title: 'Sample Project', category: 'uiux', year: '2026', description: 'UI/UX 프로젝트 자리입니다. 실제 작업으로 교체하세요.', role: 'UI / UX Design', tools: ['Figma'] }),
+  // 원본: img/UIUX/커먼유니크
+  {
+    id: 'dangseon-munja-2026',
+    title: '당선문자 디지털 본부 랜딩페이지',
+    category: 'uiux',
+    year: '2026',
+    thumbnail: '/projects/dangseon-munja-2026/thumb.webp',
+    images: ['/projects/dangseon-munja-2026/detail-1.webp', '/projects/dangseon-munja-2026/detail-2.webp', '/projects/dangseon-munja-2026/detail-3.webp', '/projects/dangseon-munja-2026/detail-4.webp'],
+    description: '선거 후보자용 RCS 문자·모바일 웹페이지 서비스 ‘당선문자’의 랜딩페이지를 디자인하고 퍼블리싱했습니다.',
+    role: '랜딩페이지 UI 디자인, 퍼블리싱',
+    tools: ['Claude', 'Figma', 'Illustrator'],
+    detailContent: {
+      overview:
+        '밤하늘 위에 꽂힌 기표 깃발을 키 비주얼로 삼아 ‘승리의 깃발’이라는 메시지를 상징적으로 보여 주고, 모바일 본부 페이지·RCS 프리미엄 메시지·20건 수동 발송 같은 핵심 기능을 휴대폰 화면 목업과 아이콘 카드로 풀어 후보자 캠프가 한눈에 이해할 수 있도록 구성했습니다. 퍼플 포인트 컬러로 상담 신청 CTA를 처음과 끝에 반복 배치했습니다.',
+      process: [],
+      blocks: [],
+      output: '',
+    },
+  },
 ]
 
 export const getProject = (id: string) => projects.find((p) => p.id === id)
