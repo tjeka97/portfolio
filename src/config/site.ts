@@ -20,6 +20,12 @@ export const site = {
     behance: '',
     linkedin: '',
   },
+  /** "Explore Works ↗" 버튼(헤더·Showcase)으로 내려받는 포트폴리오 PDF — public/files/ */
+  portfolioPdf: {
+    href: '/files/2026_hongseodam_portfolio.pdf',
+    /** 내려받을 때 저장되는 파일 이름 */
+    filename: '2026_홍서담_포트폴리오.pdf',
+  },
   /** 실험 작업 갤러리를 아직 공개하지 않으려면 false */
   showExperiments: true,
 }

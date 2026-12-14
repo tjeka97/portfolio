@@ -2,6 +2,8 @@ import { useRef } from 'react'
 import { gsap, useGSAP, prefersReducedMotion } from '../lib/motion'
 import { showcase } from '../data/showcase'
 import Media from './Media'
+import { asset } from '../lib/asset'
+import { site } from '../config/site'
 
 /**
  * 스크롤하면 한 장으로 겹쳐 있던 카드가 오른쪽 위 사선 방향으로 펼쳐지는 장면.
@@ -62,10 +64,11 @@ export default function ShowcaseSection() {
           {showcase.map((c, i) => (
             <div
               key={i}
-              className="sc-card absolute inset-0 overflow-hidden rounded-[10px] bg-graphite shadow-[0_30px_60px_rgba(0,0,0,0.5)] will-change-transform"
+              className="sc-card absolute inset-0 overflow-hidden rounded-[10px] bg-graphite shadow-[0_30px_60px_rgba(0,0,0,0.5)]"
               style={{ transformOrigin: '50% 50%' }}
             >
-              <Media src={c.image} alt={c.alt} seed={`showcase-${i}`} tone={i % 3 === 1 ? 'light' : 'dark'} />
+              {/* 고정 스크롤 + 3D 카드라 lazy 로딩이면 일부 카드가 늦게/안 그려질 수 있어 바로 불러옴 */}
+              <Media src={c.image} alt={c.alt} seed={`showcase-${i}`} tone={i % 3 === 1 ? 'light' : 'dark'} eager />
               {/* 유리 같은 하이라이트 */}
               <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(115deg,rgba(255,255,255,0.18),transparent_40%)]" />
             </div>
@@ -77,7 +80,7 @@ export default function ShowcaseSection() {
         <p className="display fs-title">
           Ideas, unfolded<span className="text-purple">.</span>
         </p>
-        <a href="#works" className="mono mt-6 inline-flex items-center gap-2 border border-white/70 px-5 py-3 text-[15px] transition-colors hover:border-purple hover:bg-purple">
+        <a href={asset(site.portfolioPdf.href)} download={site.portfolioPdf.filename} className="mono mt-6 inline-flex items-center gap-2 border border-white/70 px-5 py-3 text-[15px] transition-colors hover:border-purple hover:bg-purple">
           Explore Works ↗
         </a>
       </div>

@@ -1,6 +1,8 @@
 import { Link, useLocation } from 'react-router-dom'
 import type { MouseEvent } from 'react'
 import { scrollToTarget } from '../lib/smooth'
+import { asset } from '../lib/asset'
+import { site } from '../config/site'
 
 export const NAV_ITEMS = [
   { id: 'works', label: 'Works' },
@@ -35,6 +37,14 @@ export default function Navigation({ onNavigate, variant }: Props) {
             <span className="transition-colors group-hover:text-purple">{n.label}</span>
           </Link>
         ))}
+        <a
+          href={asset(site.portfolioPdf.href)}
+          download={site.portfolioPdf.filename}
+          onClick={onNavigate}
+          className="mono mt-8 inline-flex w-fit items-center gap-2 border border-white/70 px-5 py-3 text-[15px] text-white transition-colors hover:border-purple hover:bg-purple"
+        >
+          Explore Works ↗
+        </a>
       </nav>
     )
   }
@@ -47,6 +57,14 @@ export default function Navigation({ onNavigate, variant }: Props) {
           <span className="absolute inset-0 translate-y-full text-purple transition-transform duration-500 ease-expo group-hover:translate-y-0">{n.label}</span>
         </Link>
       ))}
+      {/* 포트폴리오 PDF 다운로드 — Showcase 버튼과 같은 모양, 글자색은 헤더 테마를 따름 */}
+      <a
+        href={asset(site.portfolioPdf.href)}
+        download={site.portfolioPdf.filename}
+        className="mono inline-flex items-center gap-2 border border-current px-4 py-2 text-[15px] font-medium transition-colors hover:border-purple hover:bg-purple hover:text-white"
+      >
+        Explore Works ↗
+      </a>
     </nav>
   )
 }
