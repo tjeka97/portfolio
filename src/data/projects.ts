@@ -1,11 +1,10 @@
 /**
  * 프로젝트 데이터 — 이 파일만 수정하면 목록·필터·상세 페이지가 함께 바뀝니다.
  *
- * ⚠ 아래 항목은 모두 "교체용 샘플"입니다 (sample: true).
- *   실제 작업으로 바꿀 때 sample 값을 지우고, 이미지·영상 경로를 넣으세요.
  *   - thumbnail / images : public/projects/... 아래 파일 경로 (예: '/projects/p01/thumb.jpg')
  *   - video              : mp4 경로. 비워두면 그래픽 자리표시가 나옵니다.
  *   이미지가 비어 있으면 자동 생성 그래픽(ArtPlaceholder)이 대신 표시됩니다.
+ *   sample() 로 만든 항목은 내용을 채울 빈 자리입니다 (카드에 Sample 표시).
  */
 
 export const CATEGORIES = [
@@ -63,12 +62,7 @@ const placeholderText = '이 영역에 실제 프로젝트 설명을 입력하�
 
 const makeDetail = (cat: CategoryId) => ({
   overview: placeholderText,
-  process: [
-    { step: 'Research', body: '자료 조사와 방향 설정 단계를 기록합니다.' },
-    { step: 'Concept', body: '핵심 아이디어와 시각 언어를 정리합니다.' },
-    { step: 'Design', body: '시안 제작과 반복 개선 과정을 담습니다.' },
-    { step: 'Delivery', body: '최종 결과물과 적용 방식을 정리합니다.' },
-  ],
+  process: [], // 진행 과정은 항상 숨김
   blocks: detailTemplates[cat].map((title) => ({ title, body: `${title} 관련 설명과 이미지를 넣는 영역입니다.` })),
   output: '최종 결과물 설명을 입력하세요.',
 })
@@ -128,7 +122,6 @@ export const projects: Project[] = [
     previewVideo: '/projects/gsitm-sap/preview.mp4', // 홈 미리보기용 8초 클립
     // 영상 핵심 장면 캡처: 00:26 핵심 모듈 / 00:14 패키지 소개 / 00:41 비용 절감
     images: ['/projects/gsitm-sap/scene-01.jpg', '/projects/gsitm-sap/scene-02.jpg', '/projects/gsitm-sap/scene-03.jpg'],
-    // ⚠ description·overview·output 은 임시 문구입니다 — 확정 문구로 교체하세요.
     description: 'SAP S/4HANA Cloud 기반 ERP 패키지 ‘SmartFlow ERP’를 1분 안에 소개하는 GS ITM 홍보영상입니다.',
     role: '영상 구성, 모션 그래픽, 편집',
     tools: ['After Effects', 'Premiere Pro', 'Illustrator'],
@@ -150,7 +143,6 @@ export const projects: Project[] = [
     // 원본: img/UIUX/다입찰 홈페이지 썸네일 · 상세1~4 (16:9 크롭)
     images: ['/projects/dabid-web/detail-1.webp', '/projects/dabid-web/detail-2.webp', '/projects/dabid-web/detail-3.webp', '/projects/dabid-web/detail-4.webp'],
     link: 'https://kpgroup-dabidai.vercel.app',
-    // ⚠ description·overview 는 임시 문구입니다 — 확정 문구로 교체하세요.
     description: '사업자번호 하나로 맞춤 공공 입찰 알림을 받는 서비스 ‘다입찰’의 홈페이지를 디자인하고 퍼블리싱했습니다.',
     role: '웹사이트 UI 디자인, 퍼블리싱',
     tools: ['Claude', 'Figma', 'Illustrator'],
@@ -176,7 +168,6 @@ export const projects: Project[] = [
       '/projects/siemens-simcenter-2023/booth.webp',
       '/projects/siemens-simcenter-2023/stage.webp',
     ],
-    // ⚠ description·overview·output 은 임시 문구입니다 — 확정 문구로 교체하세요.
     description: '지멘스 Simcenter Day 2023 컨퍼런스의 포스터·배너·현장 사인물을 하나의 비주얼 시스템으로 디자인했습니다.',
     role: '포스터·배너·현장 사인물 디자인',
     tools: ['Illustrator', 'Photoshop'],
@@ -203,7 +194,6 @@ export const projects: Project[] = [
       '/projects/dabid-bi/envelope.webp',
       '/projects/dabid-bi/newsletter.webp',
     ],
-    // ⚠ description·overview·output 은 임시 문구입니다 — 확정 문구로 교체하세요.
     description: '입찰 정보 서비스 다입찰의 로고와 심볼을 무드보드부터 최종 BI까지 설계했습니다.',
     role: '무드보드, 로고 시안, 최종 로고·심볼',
     tools: ['Illustrator'],
@@ -216,7 +206,6 @@ export const projects: Project[] = [
     },
   },
   // ── 행사 인쇄·사인물 6건 — 각각 개별 프로젝트 ──
-  // ⚠ 제목·연도(일부)·description·role·overview 는 임시 문구 — 확정 문구로 교체하세요.
   printProject({ id: 'aws-familyday-2024', title: '2024 AWS Family Day 사인물', year: '2024', details: 4,
     description: '정글 콘셉트로 꾸민 AWS 임직원 가족 행사의 안내·체험 부스 사인물을 디자인했습니다.',
     overview: '동물과 열대 식물 일러스트를 키 그래픽으로 삼아 웰컴 보드, 배너 스탠드, 프로그램별 안내물까지 하나의 정글 테마로 연결했습니다. 아이와 가족 단위 방문객이 많은 행사 특성에 맞춰 밝은 그린 톤과 큰 타이포로 동선과 프로그램 시간을 한눈에 읽히게 했습니다.' }),
@@ -239,7 +228,6 @@ export const projects: Project[] = [
     description: '토스 임직원 야외 행사 “Jumping into F5 Day”의 무대·부스·안내 사인물을 디자인했습니다.',
     overview: '리조트 야외 광장 전체를 행사장으로 쓰는 만큼, 멀리서도 보이는 무대 LED 그래픽과 게이트, 푸드 부스와 체험존 안내물을 블루 톤으로 통일해 넓은 공간을 하나의 행사장으로 묶었습니다.' }),
   // ── 행사 오프닝 영상 — 각각 개별 프로젝트 ──
-  // ⚠ 제목·description·role·overview·output 은 임시 문구 — 확정 문구로 교체하세요. 상세 이미지는 img/모션그래픽 (롯데·팀뷰어·EZL)
   opening({ id: 'lotte-opening-2024', title: '롯데 행사 오프닝', date: '05.09', details: 3,
     description: '롯데 기업 행사의 개막을 알리는 오프닝 영상입니다.',
     overview: '데이터센터 실사 소스에 라인 그래픽과 빛의 흐름을 더해, 디지털 전환과 기술 인프라를 상징하는 시네마틱한 오프닝으로 구성했습니다.' }),
@@ -250,7 +238,6 @@ export const projects: Project[] = [
     description: 'LOCA 신규 서비스 EZL 발표 행사 “NEW DAY, EZL”의 오프닝 영상입니다.',
     overview: '시네마스코프 비율의 실사 영상에 “Easy Link, Easy Life” 카피와 EZL 로고를 얹어, 일상의 이동을 가볍게 만드는 서비스의 메시지를 감성적인 톤으로 전달했습니다.' }),
   // ── img/모션그래픽 — 영상 + 상세 3컷 (썸네일은 영상 프레임에서 추출) ──
-  // ⚠ 제목·description·overview·output·연도(한화 2건) 는 임시 문구 — 확정 문구로 교체하세요
   opening({ id: 'sap-innovation-day-2023', title: 'SAP Leadership Roundtable Innovation Day 오프닝', year: '2023', details: 3,
     description: 'SAP Leadership Roundtable Innovation Day의 막을 여는 오프닝 영상입니다.',
     overview: '도시의 야경과 사람들의 장면 위에 “Innovation”, “Roundtable” 같은 키워드를 큼직한 타이포로 교차시켜, 리더들이 모여 혁신을 이야기하는 자리의 분위기를 짧고 힘 있게 전달했습니다.',
@@ -268,7 +255,7 @@ export const projects: Project[] = [
     role: '안내 영상 구성, 모션 그래픽, 인포그래픽',
     overview: '3500×1000 와이드 LED 비율에 맞춰 슬로건 “Bring out your best.”와 점심 장소·층별 동선 같은 안내 정보를 라인 도면과 아이콘으로 풀어, 참석자가 멀리서도 한눈에 읽을 수 있게 구성했습니다.',
     output: '행사 당일 와이드 LED에서 반복 송출되었습니다.' }),
-  // 원본: img/UIUX/가정의달 — ⚠ 제목·description·overview·output 은 임시 문구
+  // 원본: img/UIUX/가정의달
   {
     id: 'iboss-may-promo-2026',
     title: '다보냄 × 아이보스 5월 가정의 달 프로모션',
@@ -288,6 +275,8 @@ export const projects: Project[] = [
       output: '2026년 5월 한 달간 이벤트 페이지로 운영되었습니다.',
     },
   },
+  // 빈 UI/UX 자리 — 실제 작업으로 채울 때 sample() 대신 일반 항목으로 바꾸세요
+  sample({ id: 'uiux-03', title: 'Sample Project', category: 'uiux', year: '2026', description: 'UI/UX 프로젝트 자리입니다. 실제 작업으로 교체하세요.', role: 'UI / UX Design', tools: ['Figma'] }),
 ]
 
 export const getProject = (id: string) => projects.find((p) => p.id === id)
